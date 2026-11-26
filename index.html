@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141E30">
+<title>오늘의 사주 · 타로 — 딸기네일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#141E30; --navy2:#1D2A3F; --navy3:#0F1826;
+  --cream:#F7F3EA; --cream2:#FCF9F2; --cream3:#EFE7D6;
+  --gold:#C5A059; --gold-l:#DCC49A; --terra:#B5654D;
+  --ink:#1D2A3F; --muted:#837A69; --soft:#A79C88;
+  --line:rgba(197,160,89,.30);
+  --line-soft:rgba(29,42,63,.12);
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink); background:#0E1624;
+  background-image:radial-gradient(90% 60% at 50% 0%, #1a273b 0%, #0E1624 60%);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  display:flex; justify-content:center; min-height:100vh;
+}
+[hidden]{display:none !important}
+.app{
+  width:100%; max-width:430px; background:var(--cream); position:relative;
+  box-shadow:0 24px 80px rgba(0,0,0,.55); overflow:hidden;
+}
+.screen{position:relative}
+
+/* ---------- 공통 타이포 ---------- */
+.latin{
+  font-family:var(--sans); font-size:9px; font-weight:500; letter-spacing:.30em;
+  color:var(--soft); text-transform:uppercase;
+}
+h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0}
+.serif{font-family:var(--serif)}
+p{margin:0}
+.tiny{font-size:10px; letter-spacing:.04em; color:var(--soft); line-height:1.7}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; overflow:hidden; color:var(--cream);
+  padding:38px 26px 74px; text-align:center;
+  background:
+    radial-gradient(130% 90% at 50% -20%, #2B3C56 0%, #1D2A3F 42%, #141E30 78%, #10192a 100%);
+}
+.hero-stars{
+  position:absolute; inset:0; opacity:.55; pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.75) .7px, transparent 1.1px),
+    radial-gradient(circle, rgba(255,255,255,.45) .6px, transparent 1px),
+    radial-gradient(circle, rgba(220,196,154,.55) .8px, transparent 1.2px);
+  background-size:53px 61px, 89px 77px, 137px 113px;
+  background-position:7px 13px, 41px 29px, 19px 61px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.35) 62%, transparent 96%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.35) 62%, transparent 96%);
+}
+.hero-ring{
+  position:absolute; top:-46px; left:50%; transform:translateX(-50%);
+  width:230px; height:230px; border-radius:50%;
+  border:1px solid rgba(197,160,89,.26); pointer-events:none;
+}
+.hero-ring::before{
+  content:''; position:absolute; inset:9px; border-radius:50%;
+  border:1px solid rgba(197,160,89,.10);
+}
+.moon{position:absolute; top:62px; left:50%; transform:translateX(-50%);
+  width:20px; height:20px; border-radius:50%; background:var(--cream); opacity:.92}
+.moon::after{content:''; position:absolute; left:5.5px; top:-2.5px; width:19px; height:19px;
+  border-radius:50%; background:#1e2b41}
+.hero-inner{position:relative; z-index:2}
+.hero .eyebrow{color:rgba(247,243,234,.62); margin-bottom:40px}
+.hero-date{
+  font-size:31px; letter-spacing:.045em; font-weight:300; color:var(--cream);
+  line-height:1.15; display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.dow{
+  font-family:var(--sans); font-size:10px; letter-spacing:.14em; font-weight:400;
+  color:var(--terra); border:1px solid rgba(181,101,77,.85); border-radius:2px;
+  padding:3px 6px 2px; transform:translateY(-2px);
+}
+.hero-sub{
+  margin-top:13px; font-size:11.5px; letter-spacing:.16em; color:rgba(247,243,234,.62);
+  display:flex; align-items:center; justify-content:center; gap:9px;
+}
+.hero-sub i{display:block; width:14px; height:1px; background:rgba(197,160,89,.55)}
+.hero-sub b{font-weight:400; color:var(--gold-l)}
+.hero-tag{
+  margin-top:26px; font-family:var(--serif); font-size:12px; font-weight:300;
+  line-height:1.9; color:rgba(247,243,234,.55); letter-spacing:.02em;
+}
+.hero-rule{width:1px; height:26px; background:linear-gradient(180deg, rgba(197,160,89,.7), transparent);
+  margin:22px auto 0}
+
+/* ---------- 입력 패널 ---------- */
+.panel{
+  position:relative; z-index:3; margin:-40px 15px 0; padding:26px 22px 24px;
+  background:var(--cream2); border:1px solid rgba(197,160,89,.26); border-radius:3px;
+  box-shadow:0 14px 34px rgba(20,30,48,.13);
+}
+.panel-head{margin-bottom:20px}
+.panel-head .latin{display:block; margin-bottom:9px}
+.panel-head h2{font-size:17px; letter-spacing:.01em; color:var(--ink)}
+.field{padding-bottom:14px; border-bottom:1px solid var(--line-soft)}
+.field-label{display:block; font-size:10px; letter-spacing:.16em; color:var(--soft); margin-bottom:10px}
+.date-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.sel{position:relative; display:inline-flex; align-items:baseline; flex:0 0 auto; gap:2px}
+.sel select{
+  -webkit-appearance:none; appearance:none; background:transparent; border:0; padding:0 14px 0 0;
+  font-family:var(--serif); font-size:19px; letter-spacing:.04em; color:var(--ink);
+  width:auto; border-radius:0; cursor:pointer;
+}
+.sel::after{
+  content:''; position:absolute; right:4px; top:50%; width:5px; height:5px; margin-top:-2px;
+  border-right:1px solid rgba(197,160,89,.7); border-bottom:1px solid rgba(197,160,89,.7);
+  transform:rotate(45deg); pointer-events:none;
+}
+.sel .unit{font-size:11px; color:var(--muted); letter-spacing:.04em; flex:0 0 auto; padding-left:2px}
+.cal-row{display:flex; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap}
+.cal-label{font-size:10px; letter-spacing:.16em; color:var(--soft)}
+.seg{display:inline-flex; border:1px solid rgba(29,42,63,.18); border-radius:2px; overflow:hidden}
+.seg-btn{
+  font-family:var(--sans); font-size:11px; letter-spacing:.10em; padding:6px 15px;
+  background:transparent; border:0; color:var(--muted); cursor:pointer; transition:.18s;
+}
+.seg-btn + .seg-btn{border-left:1px solid rgba(29,42,63,.12)}
+.seg-btn.is-on{background:var(--navy); color:var(--cream)}
+.leap{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); letter-spacing:.04em}
+.leap input{accent-color:var(--terra); width:13px; height:13px}
+.hint{margin-top:12px; font-size:10.5px; line-height:1.75; color:var(--soft); letter-spacing:.01em}
+.hint b{color:var(--terra); font-weight:500}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:flex; align-items:center; justify-content:center; width:100%; cursor:pointer;
+  font-family:var(--sans); font-size:12.5px; letter-spacing:.22em; font-weight:400;
+  padding:15px 10px 14px; border-radius:2px; transition:transform .18s, background .22s, color .22s, box-shadow .22s;
+  text-decoration:none; border:1px solid transparent;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{
+  margin-top:20px; background:var(--navy); color:var(--cream); border-color:var(--navy);
+  box-shadow:0 8px 20px rgba(20,30,48,.18);
+}
+.btn-primary:hover{background:#1a2b42}
+.btn-ghost{
+  margin-top:22px; background:transparent; color:var(--gold-l);
+  border-color:rgba(197,160,89,.55); letter-spacing:.24em;
+}
+.btn-ghost:hover{background:rgba(197,160,89,.10); color:#EFE2C8}
+.btn-cream{
+  margin-top:14px; background:var(--cream); color:var(--navy); border-color:var(--cream);
+  font-size:12px; letter-spacing:.18em;
+}
+.btn-cream:hover{background:#fff}
+.btn-outline{
+  margin-top:20px; background:transparent; color:var(--terra); border-color:rgba(181,101,77,.6);
+  font-size:12px; letter-spacing:.20em;
+}
+.btn-outline:hover{background:rgba(181,101,77,.06)}
+
+/* ---------- 결과 ---------- */
+.result{padding:34px 15px 40px}
+.result-head{display:flex; align-items:baseline; justify-content:space-between;
+  padding:0 2px 10px; border-bottom:1px solid var(--line); margin-bottom:0}
+.result-date{font-size:10px; letter-spacing:.05em; color:var(--soft)}
+.saju{position:relative; background:var(--cream2); border:1px solid rgba(197,160,89,.22);
+  border-top:0; padding:22px 20px 24px; border-radius:0 0 3px 3px}
+.saju-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; text-align:center}
+.who{flex:1 1 0; min-width:0}
+.who .k{font-size:9.5px; letter-spacing:.18em; color:var(--soft); margin-bottom:8px}
+.hanja{font-family:var(--serif); font-size:34px; line-height:1.05; letter-spacing:.06em; color:var(--ink); font-weight:400}
+.hanja.gold{color:var(--gold); letter-spacing:.02em; font-size:29px; padding-top:3px}
+.val{font-size:11px; color:var(--muted); margin-top:9px; letter-spacing:.02em; line-height:1.6}
+.val em{display:block; font-style:normal; font-size:9.5px; color:var(--soft); letter-spacing:.08em; margin-top:3px}
+.x{align-self:center; color:rgba(197,160,89,.55); font-family:var(--serif); font-size:13px; padding-top:16px}
+.sipsung{margin-top:20px; padding-top:18px; border-top:1px solid var(--line-soft); text-align:center}
+.sipsung .latin{display:block; margin-bottom:8px}
+.sip-name{font-family:var(--serif); font-size:16.5px; letter-spacing:.02em; color:var(--ink)}
+.sip-name b{font-weight:600; color:var(--terra)}
+.sip-desc{font-size:11.5px; color:var(--muted); line-height:1.8; margin-top:9px; letter-spacing:.01em}
+.energy{margin-top:12px; display:inline-block; font-size:10px; letter-spacing:.08em; color:var(--gold);
+  border-top:1px solid var(--line); padding-top:10px; width:100%}
+
+.luck{display:flex; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line-soft)}
+.luck-item{flex:1 1 0; min-width:0; text-align:center}
+.luck-item .k{font-size:9.5px; letter-spacing:.18em; color:var(--soft); margin-bottom:11px}
+.swatch{
+  width:46px; height:46px; border-radius:50%; margin:0 auto;
+  background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.55), transparent 58%), var(--c,#D8C3A5);
+  box-shadow:0 4px 12px rgba(20,30,48,.14), inset 0 0 0 1px rgba(255,255,255,.35);
+  position:relative;
+}
+.swatch::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:1px solid rgba(197,160,89,.5)}
+.luck-val{font-family:var(--serif); font-size:12.5px; color:var(--ink); margin-top:12px; letter-spacing:.01em}
+.luck-en{font-size:8.5px; letter-spacing:.16em; color:var(--soft); margin-top:3px; text-transform:uppercase}
+.nums{display:flex; gap:9px; justify-content:center}
+.num{
+  width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-size:20px; color:var(--gold);
+  border:1px solid rgba(197,160,89,.55);
+  background:radial-gradient(circle at 40% 30%, #fff, var(--cream3));
+}
+
+.advice{
+  position:relative; margin:22px 0 0; padding:20px 18px 18px;
+  background:var(--navy); border-radius:2px; overflow:hidden;
+}
+.advice::before{content:''; position:absolute; inset:5px; border:1px solid rgba(197,160,89,.20); border-radius:1px; pointer-events:none}
+.advice .quote{
+  font-family:var(--serif); font-size:26px; color:rgba(197,160,89,.45); line-height:1;
+  display:block; height:14px; margin-bottom:2px; margin-left:-2px;
+}
+.advice p{
+  position:relative; font-family:var(--serif); font-size:13px; font-weight:300; line-height:2.05;
+  color:rgba(247,243,234,.92); letter-spacing:.01em; padding-left:2px;
+}
+.advice .adv-label{display:block; font-family:var(--sans); font-size:8.5px; letter-spacing:.28em;
+  color:rgba(197,160,89,.85); margin-bottom:10px}
+.foot-note{margin:14px 2px 0; font-size:9.5px; color:var(--soft); letter-spacing:.02em; line-height:1.7}
+
+/* ---------- 타로 ---------- */
+.tarot{
+  position:relative; padding:38px 18px 34px; color:var(--cream);
+  background:radial-gradient(120% 70% at 50% 0%, #22314a 0%, #1A2639 45%, #131d2d 100%);
+}
+.tarot::before{
+  content:''; position:absolute; inset:0; opacity:.35; pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.6) .6px, transparent 1px),
+    radial-gradient(circle, rgba(220,196,154,.5) .7px, transparent 1.1px);
+  background-size:71px 83px, 121px 97px;
+  background-position:11px 17px, 53px 49px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 70%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 70%);
+}
+.tarot > *{position:relative; z-index:2}
+.tarot-head{text-align:center; margin-bottom:24px}
+.tarot-head .latin{color:rgba(197,160,89,.85); display:block; margin-bottom:10px}
+.tarot-head h2{font-size:20px; color:var(--cream); letter-spacing:.06em}
+.tarot-sub{margin-top:9px; font-size:10.5px; color:rgba(247,243,234,.5); letter-spacing:.04em}
+.slots{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+.slot{display:flex; flex-direction:column; gap:9px}
+.slot-name{text-align:center; font-size:9px; letter-spacing:.14em; color:rgba(247,243,234,.55)}
+
+.card{
+  position:relative; width:100%; aspect-ratio:60/97; perspective:900px; cursor:pointer;
+  background:transparent; border:0; padding:0;
+}
+.card:focus-visible{outline:1px solid var(--gold-l); outline-offset:3px}
+.card-inner{
+  position:relative; width:100%; height:100%; transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.22,.72,.24,1);
+}
+.card.is-flipped .card-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; border-radius:3px; overflow:hidden;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+}
+.face-back{
+  background:linear-gradient(158deg,#243350 0%, #1B2740 42%, #101a2b 100%);
+  border:1px solid rgba(197,160,89,.5);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 0 22px rgba(197,160,89,.06);
+}
+.face-back .frame{position:absolute; inset:5px; border:1px solid rgba(197,160,89,.26); border-radius:1px}
+.face-back svg{width:64%; height:auto; color:rgba(220,196,154,.85)}
+.face-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(168deg,#FDFBF4 0%, #F4EDDD 100%);
+  border:1px solid rgba(197,160,89,.75);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:7px 5px 8px; text-align:center;
+  box-shadow:0 8px 18px rgba(0,0,0,.28);
+}
+.face-front::before{content:''; position:absolute; inset:3px; border:1px solid rgba(197,160,89,.35); border-radius:1px; pointer-events:none}
+.f-num{font-family:var(--serif); font-size:7.5px; letter-spacing:.1em; color:var(--gold)}
+.f-art{width:84%; display:flex; align-items:center; justify-content:center; flex:1 1 auto; color:var(--navy); padding:5px 0 2px}
+.f-art svg{width:100%; height:auto; max-height:100%; color:#2A3A52}
+.f-name{display:block; font-family:var(--serif); font-size:9px; color:var(--navy); letter-spacing:.02em; line-height:1.35; padding:0 1px}
+.f-en{display:block; font-size:5px; letter-spacing:.11em; color:var(--soft); margin-top:3px; text-transform:uppercase; white-space:nowrap; overflow:hidden}
+
+.readings{margin-top:24px; display:flex; flex-direction:column; gap:0}
+.reading{padding:15px 2px 15px; border-top:1px solid rgba(197,160,89,.20)}
+.reading:first-child{border-top-color:rgba(197,160,89,.38)}
+.reading-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.pos{font-size:9px; letter-spacing:.18em; color:var(--gold)}
+.cname{font-family:var(--serif); font-size:12px; color:var(--cream); letter-spacing:.02em; text-align:right}
+.kw{margin-top:7px; font-size:9px; letter-spacing:.12em; color:rgba(220,196,154,.8)}
+.rtxt{margin-top:9px; font-size:11.5px; line-height:1.95; color:rgba(247,243,234,.72); letter-spacing:.01em}
+.tarot .tiny{color:rgba(247,243,234,.36); text-align:center; margin-top:14px}
+
+/* ---------- 배너 ---------- */
+.banner{
+  position:relative; padding:36px 24px 30px; text-align:center; background:var(--cream);
+  border-top:1px solid rgba(197,160,89,.25);
+}
+.banner-mark{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px}
+.banner-mark i{display:block; width:34px; height:1px; background:rgba(197,160,89,.45)}
+.banner-mark span{width:9px; height:9px; border-radius:50%; background:var(--navy); position:relative}
+.banner-mark span::after{content:''; position:absolute; left:2.6px; top:-1px; width:8.5px; height:8.5px;
+  border-radius:50%; background:var(--cream)}
+.banner .latin{display:block; margin-bottom:12px}
+.banner h3{font-size:16.5px; line-height:1.85; letter-spacing:.01em; color:var(--ink)}
+.banner .brand{
+  margin-top:12px; font-family:var(--serif); font-size:11.5px; letter-spacing:.06em; color:var(--gold);
+}
+.banner .tiny{margin-top:10px}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+  background:var(--navy); color:var(--cream); font-size:11.5px; letter-spacing:.06em;
+  padding:12px 20px; border-radius:2px; border:1px solid rgba(197,160,89,.5);
+  opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:99; max-width:88vw; text-align:center;
+}
+.toast.is-on{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- 등장 애니메이션 ---------- */
+.fade-up{animation:fadeUp .7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .fade-up{animation:none}
+  .card-inner{transition:none}
+}
+@media (max-width:360px){
+  .hero-date{font-size:27px}
+  .hanja{font-size:29px}
+  .hanja.gold{font-size:25px}
+  .tarot{padding-left:14px; padding-right:14px}
+  .slots{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="screen" id="topScreen">
+    <header class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"><span class="moon"></span></div>
+      <div class="hero-inner">
+        <p class="eyebrow latin">Saju &amp; Tarot · Today</p>
+        <h1 class="hero-date"><span id="heroDate">2026. 11. 26</span><span class="dow" id="heroDow">목</span></h1>
+        <p class="hero-sub"><span id="heroYear">丙午年</span><i></i><span id="heroIljin">甲辰日</span></p>
+        <p class="hero-tag">오늘 하루의 기운을 읽고<br>카드 한 장에 마음을 두는 시간</p>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="latin">Birth</span>
+        <h2>생년월일을 알려 주세요</h2>
+      </div>
+      <div class="field">
+        <span class="field-label" id="birthLabel">생년월일</span>
+        <div class="date-row" role="group" aria-labelledby="birthLabel">
+          <span class="sel"><select id="bYear" aria-label="출생 연도"></select><span class="unit">년</span></span>
+          <span class="sel"><select id="bMonth" aria-label="출생 월"></select><span class="unit">월</span></span>
+          <span class="sel"><select id="bDay" aria-label="출생 일"></select><span class="unit">일</span></span>
+        </div>
+      </div>
+      <div class="cal-row">
+        <span class="cal-label">달력</span>
+        <div class="seg" role="group" aria-label="양력 음력 선택">
+          <button type="button" class="seg-btn is-on" id="calSolar" aria-pressed="true">양력</button>
+          <button type="button" class="seg-btn" id="calLunar" aria-pressed="false">음력</button>
+        </div>
+        <label class="leap" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달</label>
+      </div>
+      <p class="hint" id="hint">오늘의 일진과 내 일간을 견주어 오늘의 기운을 읽어 드립니다.</p>
+      <button type="button" class="btn btn-primary" id="readBtn">오늘의 운세 보기</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-head">
+        <span class="latin">Today's Saju</span>
+        <span class="result-date" id="resultDate"></span>
+      </div>
+      <div class="saju">
+        <div class="saju-top">
+          <div class="who">
+            <p class="k">내 일간</p>
+            <p class="hanja" id="myHanja">庚</p>
+            <p class="val" id="myName"></p>
+          </div>
+          <div class="x" aria-hidden="true">×</div>
+          <div class="who">
+            <p class="k">오늘의 일진</p>
+            <p class="hanja gold" id="todayHanja">甲辰</p>
+            <p class="val" id="todayName"></p>
+          </div>
+        </div>
+
+        <div class="sipsung">
+          <span class="latin">Relation</span>
+          <p class="sip-name">오늘은 나에게 <b id="sipName">편재</b>의 날</p>
+          <p class="sip-desc" id="sipDesc"></p>
+          <p class="energy" id="energyLine"></p>
+        </div>
+
+        <div class="luck">
+          <div class="luck-item">
+            <p class="k">행운 컬러</p>
+            <div class="swatch" id="luckSwatch" style="--c:#D8C3A5"></div>
+            <p class="luck-val" id="luckColorName">샌드 베이지</p>
+            <p class="luck-en" id="luckColorEn">Sand Beige</p>
+          </div>
+          <div class="luck-item">
+            <p class="k">행운 숫자</p>
+            <div class="nums"><span class="num" id="num1">4</span><span class="num" id="num2">7</span></div>
+            <p class="luck-val">가까이 두면 좋은 수</p>
+          </div>
+        </div>
+
+        <blockquote class="advice">
+          <span class="adv-label">One Line Advice</span>
+          <span class="quote" aria-hidden="true">&ldquo;</span>
+          <p id="adviceText"></p>
+        </blockquote>
+
+        <p class="foot-note" id="footNote">일진은 양력 날짜의 60갑자로 계산합니다 · 다이어리에 그대로 옮겨 적어 보세요.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="screen" id="tarotScreen">
+    <section class="tarot">
+      <div class="tarot-head">
+        <span class="latin">Three Card Draw</span>
+        <h2>오늘의 타로</h2>
+        <p class="tarot-sub">카드를 눌러 오늘의 세 장을 펼쳐 보세요</p>
+      </div>
+
+      <div class="slots">
+        <div class="slot">
+          <p class="slot-name">현재 흐름</p>
+          <div class="card" id="card0" role="button" tabindex="0" aria-label="현재 흐름 카드 뽑기"></div>
+        </div>
+        <div class="slot">
+          <p class="slot-name">주의할 점</p>
+          <div class="card" id="card1" role="button" tabindex="0" aria-label="주의할 점 카드 뽑기"></div>
+        </div>
+        <div class="slot">
+          <p class="slot-name">오늘의 조언</p>
+          <div class="card" id="card2" role="button" tabindex="0" aria-label="오늘의 조언 카드 뽑기"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-ghost" id="drawBtn">카드 3장 뽑기</button>
+
+      <div class="readings" id="readings" hidden>
+        <div class="reading" id="reading0"></div>
+        <div class="reading" id="reading1"></div>
+        <div class="reading" id="reading2"></div>
+      </div>
+
+      <button type="button" class="btn btn-cream" id="copyBtn">다이어리용 요약 복사</button>
+      <p class="tiny">처음 뽑은 카드는 생년월일과 오늘 날짜로 정해집니다 · 다시 뽑으면 새로 섞여요</p>
+    </section>
+
+    <footer class="banner">
+      <div class="banner-mark" aria-hidden="true"><i></i><span></span><i></i></div>
+      <span class="latin">1 : 1 Reading</span>
+      <h3>더 깊은 1:1 사주·타로 리딩이<br>필요할 때</h3>
+      <p class="brand">딸기네일 · 사주타로 마스터 금윤경</p>
+      <a class="btn btn-outline" href="#" id="contactBtn">상담 문의하기</a>
+      <p class="tiny">제주 · 상담 링크는 시안용 자리입니다</p>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 1. 60갑자 기본 데이터 ============ */
+  var STEM   = ['갑','을','병','정','무','기','경','신','임','계'];
+  var STEM_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  var STEM_READ = ['갑목','을목','병화','정화','무토','기토','경금','신금','임수','계수'];
+  var BRANCH   = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  var BRANCH_H = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  var STEM_ELEM   = ['목','목','화','화','토','토','금','금','수','수'];
+  var BRANCH_ELEM = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+  var ELEM_H = {목:'木', 화:'火', 토:'土', 금:'金', 수:'水'};
+  var ELEM_READ = {목:'나무', 화:'불', 토:'흙', 금:'쇠', 수:'물'};
+  var GEN  = {목:'화', 화:'토', 토:'금', 금:'수', 수:'목'};   // 내가 낳는
+  var CTRL = {목:'토', 토:'수', 수:'화', 화:'금', 금:'목'};   // 내가 다스리는
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  /* JDN: 2000-01-01 = 2451545 (무오일) 기준 검증 완료 */
+  function jdn(y, m, d){
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy
+         + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function ganjiIndex(j){
+    return ((j + 49) % 60 + 60) % 60;
+  }
+  function ganjiOf(j){
+    var i = ganjiIndex(j);
+    var s = i % 10, b = i % 12;
+    return {
+      i: i, s: s, b: b,
+      kor: STEM[s] + BRANCH[b],
+      hanja: STEM_H[s] + BRANCH_H[b],
+      stemElem: STEM_ELEM[s],
+      branchElem: BRANCH_ELEM[b],
+      yangStem: s % 2 === 0
+    };
+  }
+
+  /* 십성: 내 일간(myStem) 에 대한 상대 천간(otherStem)의 관계 */
+  function sipsung(myStem, otherStem){
+    var me = STEM_ELEM[myStem], ot = STEM_ELEM[otherStem];
+    var samePolar = (myStem % 2) === (otherStem % 2);
+    if (me === ot)        return samePolar ? '비견' : '겁재';
+    if (GEN[me] === ot)   return samePolar ? '식신' : '상관';
+    if (CTRL[me] === ot)  return samePolar ? '편재' : '정재';
+    if (CTRL[ot] === me)  return samePolar ? '편관' : '정관';
+    return samePolar ? '편인' : '정인';
+  }
+
+  var SIP = {
+    비견: {h:'比肩', desc:'오늘의 기운이 나와 같은 방향을 봅니다. 나를 닮은 기운이 힘이 되어 주는 날.',
+      advice:'나와 똑같은 기운이 함께하는 날, 내 결정을 내가 믿어도 좋아요. 누군가와 나란히 서서 걷는 자리에서 힘이 나는 하루입니다.'},
+    겁재: {h:'劫財', desc:'닮은 기운끼리 부딪히며 경쟁과 욕심이 올라오는 날.',
+      advice:'욕심이 앞서면 애써 둔 판이 흔들리는 날이에요. 오늘은 내 몫을 지키는 데 집중하고, 남의 것에는 눈을 돌리지 마세요.'},
+    식신: {h:'食神', desc:'내가 낳아 주는 기운 — 편안함과 즐거움이 저절로 흘러나옵니다.',
+      advice:'마음이 편안하면 손끝에서 좋은 것이 나오는 날이에요. 맛있는 것 한 끼, 천천히 하는 일 하나로 하루가 넉넉해집니다.'},
+    상관: {h:'傷官', desc:'내가 낳지만 조금 삐딱하게 흐르는 기운 — 표현이 세지는 날.',
+      advice:'하고 싶은 말이 목 끝까지 올라오는 날이에요. 한 번 더 곱씹어 부드럽게 꺼내면, 그 말이 사람을 움직입니다.'},
+    편재: {h:'偏財', desc:'내가 다스리는 기운 — 바깥의 재물과 인연이 크게 움직입니다.',
+      advice:'밖으로 나가면 기회가 보이는 날이에요. 크게 벌이기보다 오늘 만난 사람과의 인연을 길게 보세요.'},
+    정재: {h:'正財', desc:'내가 다스리는 기운 — 꾸준한 결실과 안정이 차곡차곡 쌓입니다.',
+      advice:'한 푼 한 푼이 쌓여 단단해지는 날이에요. 미뤄 둔 정리와 저축을 오늘 꺼내 보세요.'},
+    편관: {h:'偏官', desc:'나를 다스리는 기운 — 책임과 긴장이 함께 찾아옵니다.',
+      advice:'긴장과 책임이 나를 단단하게 만드는 날이에요. 다그치지 말고, 해야 할 일 하나만 또박또박 끝내세요.'},
+    정관: {h:'正官', desc:'나를 다스리는 기운 — 질서와 명예를 세우기 좋은 날.',
+      advice:'규칙대로 흘러가면 마음이 놓이는 날이에요. 서류와 약속, 하나만 정확히 챙겨도 하루가 반듯해집니다.'},
+    편인: {h:'偏印', desc:'나를 낳아 주는 기운 — 영감과 직관이 깊어집니다.',
+      advice:'혼자만의 생각이 깊어지는 날이에요. 남의 말보다 내 안의 목소리를 먼저 들어 보세요.'},
+    정인: {h:'正印', desc:'나를 낳아 주는 기운 — 배움과 보살핌을 받는 날.',
+      advice:'돌봄과 배움이 나를 채우는 날이에요. 누군가의 도움을 받아도 괜찮은 하루, 고맙다고 먼저 말해 보세요.'}
+  };
+
+  var COLOR = {
+    비견:{c:'#C9B79C', n:'샌드 베이지', en:'Sand Beige'},
+    겁재:{c:'#B5654D', n:'테라코타', en:'Terracotta'},
+    식신:{c:'#7C8C5A', n:'올리브 그린', en:'Olive Green'},
+    상관:{c:'#D2917E', n:'코랄 핑크', en:'Coral Pink'},
+    편재:{c:'#C5A059', n:'골드', en:'Antique Gold'},
+    정재:{c:'#4E6B52', n:'포레스트 그린', en:'Forest Green'},
+    편관:{c:'#3B4658', n:'차콜 그레이', en:'Charcoal Grey'},
+    정관:{c:'#1D2A3F', n:'딥 네이비', en:'Deep Navy'},
+    편인:{c:'#A79BC1', n:'라벤더 그레이', en:'Lavender Grey'},
+    정인:{c:'#8FB3C9', n:'스카이 블루', en:'Sky Blue'}
+  };
+  var ELEM_NUM = {목:3, 화:2, 토:5, 금:4, 수:1};
+
+  /* ============ 2. 음력 → 양력 (브라우저 표준 중국력 사용) ============ */
+  var LUNAR_FMT = null;
+  try{
+    LUNAR_FMT = new Intl.DateTimeFormat('en-u-ca-chinese',
+      {year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC'});
+    LUNAR_FMT.formatToParts(new Date(Date.UTC(2000,0,1)));
+  }catch(e){ LUNAR_FMT = null; }
+
+  function lunarOf(ms){
+    if(!LUNAR_FMT) return null;
+    var parts = LUNAR_FMT.formatToParts(new Date(ms));
+    var o = {};
+    for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+    var y = parseInt(o.relatedYear || o.year, 10);
+    var raw = String(o.month || '');
+    var leap = /bis/i.test(raw);
+    var m = parseInt(raw, 10);
+    var d = parseInt(o.day, 10);
+    if(!y || !m || !d) return null;
+    return { y:y, m:m, d:d, leap:leap, order: y * 40000 + m * 1000 + (leap ? 400 : 0) + d };
+  }
+
+  function lunarToSolar(y, m, d, leap){
+    if(!LUNAR_FMT) return null;
+    if(y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 30) return null;
+    var target = y * 40000 + m * 1000 + (leap ? 400 : 0) + d;
+    var lo = Date.UTC(y - 1, 11, 10), hi = Date.UTC(y + 1, 2, 10), DAY = 86400000;
+    var best = null, guard = 0;
+    while(lo <= hi && guard++ < 60){
+      var mid = lo + Math.floor((hi - lo) / (2 * DAY)) * DAY;
+      var k = lunarOf(mid);
+      if(!k) return null;
+      if(k.order >= target){ best = mid; hi = mid - DAY; } else { lo = mid + DAY; }
+    }
+    if(best === null) return null;
+    var kk = lunarOf(best);
+    if(!kk || kk.order !== target) return null;
+    var dt = new Date(best);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  /* ============ 3. 타로 22장 ============ */
+  function svg(inner){
+    return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"'
+      + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  var TAROT = [
+    { n:'0', en:'THE FOOL', kr:'바보', kw:'시작 · 자유 · 도약',
+      art: svg('<circle cx="72" cy="26" r="9"/><path d="M12 80h30l14-26 12 26h10"/><circle cx="46" cy="34" r="5"/><path d="M46 39v14M46 53l-7 14M46 53l9 12M31 44l15 3"/><path d="M58 30l8-8"/>'),
+      now:'아직 정해지지 않은 가능성이 문 앞에 서 있어요. 겁내지 말고 첫발을 디디면 길이 열리는 날.',
+      care:'준비 없이 뛰어들면 발밑이 흔들릴 수 있어요. 한 번만 더 주변을 살펴보세요.',
+      adv:'완벽해질 때까지 기다리지 말고, 작은 시작 하나를 오늘 안에 꺼내 보세요.' },
+    { n:'I', en:'THE MAGICIAN', kr:'마법사', kw:'의지 · 재능 · 실행',
+      art: svg('<circle cx="50" cy="30" r="6"/><path d="M50 36v24"/><path d="M50 42l-13-11"/><path d="M50 46l13 6"/><path d="M45 60l-5 18M55 60l5 18"/><path d="M28 84h44"/><path d="M26 20l3 5 5 3-5 3-3 5-3-5-5-3 5-3z"/>'),
+      now:'손에 쥔 도구가 생각보다 많아요. 하고 싶던 일을 지금 시작하면 힘이 실리는 날.',
+      care:'말이 앞서면 신뢰를 잃기 쉬워요. 보여 주고 나서 이야기하세요.',
+      adv:'가진 것 중 하나를 골라 오늘 안에 눈에 보이는 결과로 만들어 보세요.' },
+    { n:'II', en:'THE HIGH PRIESTESS', kr:'여사제', kw:'직관 · 침묵 · 비밀',
+      art: svg('<path d="M28 26v58M72 26v58"/><path d="M20 26h16M64 26h16"/><path d="M50 34c-7 6-7 14 0 20 7-6 7-14 0-20z"/><path d="M36 66c8 6 20 6 28 0"/><path d="M44 84l6-4 6 4"/>'),
+      now:'말보다 느낌이 먼저 정답을 알려 주는 날이에요. 조용히 앉아 있으면 답이 떠올라요.',
+      care:'속마음을 다 드러내면 상처가 될 수 있어요. 오늘은 조금만 감춰도 괜찮아요.',
+      adv:'결정을 하루만 미루고 마음의 소리를 들어 보세요. 답은 이미 알고 있습니다.' },
+    { n:'III', en:'THE EMPRESS', kr:'여황제', kw:'풍요 · 돌봄 · 창조',
+      art: svg('<path d="M50 18v62"/><path d="M50 34c-14 0-18-10-14-14 6-4 14 4 14 14z"/><path d="M50 34c14 0 18-10 14-14-6-4-14 4-14 14z"/><path d="M50 56c-16 0-20-11-15-16 7-4 15 5 15 16z"/><path d="M50 56c16 0 20-11 15-16-7-4-15 5-15 16z"/><circle cx="50" cy="88" r="6"/><path d="M50 82V74"/>'),
+      now:'돌보고 가꾸던 것들이 서서히 모습을 드러내는 날이에요. 넉넉한 기운이 함께합니다.',
+      care:'남을 돌보느라 나를 비워 두면 쉽게 지쳐요. 내 몫의 쉼도 챙기세요.',
+      adv:'몸을 편안하게 하고, 좋아하는 것 하나로 나를 채워 주세요.' },
+    { n:'IV', en:'THE EMPEROR', kr:'황제', kw:'질서 · 책임 · 안정',
+      art: svg('<path d="M30 86V38h40v48"/><path d="M23 86h54"/><path d="M38 38V24h24v14"/><path d="M43 24V14l7 7 7-7v10"/><path d="M30 62h10M60 62h10"/><path d="M42 74h16"/>'),
+      now:'기준을 세우면 일이 단단해지는 날이에요. 결정이 필요한 일을 미루지 마세요.',
+      care:'고집이 세지면 주변과 부딪혀요. 옳음보다 함께함을 먼저 생각해 보세요.',
+      adv:'오늘 해야 할 일 세 가지를 적고, 그중 하나만 반드시 끝내세요.' },
+    { n:'V', en:'THE HIEROPHANT', kr:'교황', kw:'배움 · 전통 · 조언',
+      art: svg('<path d="M50 14v72"/><path d="M32 30h36M36 46h28M40 62h20"/><path d="M24 86h52"/><circle cx="50" cy="14" r="4"/>'),
+      now:'익숙한 방식이 답이 되는 날이에요. 경험 있는 사람의 한마디가 힌트가 됩니다.',
+      care:'틀에 박힌 생각이 새로움을 막을 수 있어요. 한 번쯤 다르게 물어보세요.',
+      adv:'배우고 싶던 것 하나를 골라, 아는 사람에게 오늘 물어보세요.' },
+    { n:'VI', en:'THE LOVERS', kr:'연인', kw:'선택 · 사랑 · 조화',
+      art: svg('<circle cx="40" cy="52" r="18"/><circle cx="60" cy="52" r="18"/><path d="M50 20v6M34 85h32"/><path d="M50 12l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1z"/>'),
+      now:'마음이 이끄는 쪽이 분명해지는 날이에요. 사람과 사람 사이에 온기가 흐릅니다.',
+      care:'두 마음 사이에서 흔들리면 아무것도 못 골라요. 기준을 하나만 세우세요.',
+      adv:'좋아하는 마음을 아끼지 말고 표현해 보세요. 선택은 마음이 이미 하고 있어요.' },
+    { n:'VII', en:'THE CHARIOT', kr:'전차', kw:'전진 · 의지 · 승리',
+      art: svg('<circle cx="50" cy="62" r="20"/><circle cx="50" cy="62" r="5"/><path d="M50 42v40M30 62h40M36 48l28 28M64 48L36 76"/><path d="M28 26h44"/><path d="M50 26v10"/>'),
+      now:'한번 방향을 잡으면 밀고 나갈 힘이 생기는 날이에요. 속도를 내도 좋아요.',
+      care:'너무 빨리 달리면 중요한 것을 놓쳐요. 고삐를 살짝 늦춰 보세요.',
+      adv:'목표 하나를 정해 오늘 할 수 있는 만큼만 정확히 전진하세요.' },
+    { n:'VIII', en:'THE STRENGTH', kr:'힘', kw:'용기 · 인내 · 다스림',
+      art: svg('<circle cx="42" cy="24" r="6"/><circle cx="58" cy="24" r="6"/><circle cx="50" cy="62" r="14"/><path d="M50 44v-4M50 84v-4M28 62h4M68 62h4M34 46l3 3M66 46l-3 3M34 78l3-3M66 78l-3-3"/><path d="M45 60h1.5M54 60h1.5M46 68c2 2 6 2 8 0"/>'),
+      now:'세게 밀지 않아도 이기는 힘이 있는 날이에요. 부드러움이 나의 무기가 됩니다.',
+      care:'화가 치밀 때 말하면 오래 남아요. 숨 한 번 고르고 나서 말하세요.',
+      adv:'오늘은 나를 다그치지 말고, 다정하게 한 걸음만 더 가 보세요.' },
+    { n:'IX', en:'THE HERMIT', kr:'은둔자', kw:'성찰 · 거리 · 지혜',
+      art: svg('<path d="M42 16l8-4 8 4v8l-8 4-8-4z"/><path d="M50 28v58"/><path d="M50 86l-10 6M50 86l10 6"/><path d="M16 56l8 8 8-8 8 8 8-8"/>'),
+      now:'혼자만의 시간이 약이 되는 날이에요. 바깥의 소음을 잠시 내려놓아도 좋아요.',
+      care:'너무 깊이 들어가면 사람이 멀어져요. 안부 한 통은 잊지 마세요.',
+      adv:'10분이라도 혼자 걷거나 앉아, 마음속 질문 하나에 답해 보세요.' },
+    { n:'X', en:'WHEEL OF FORTUNE', kr:'운명의 수레바퀴', kw:'전환 · 흐름 · 운',
+      art: svg('<circle cx="50" cy="52" r="26"/><circle cx="50" cy="52" r="17"/><circle cx="50" cy="52" r="4"/><path d="M50 26v52M24 52h52M32 34l36 36M68 34L32 70"/><path d="M74 22l4 3 4-3"/>'),
+      now:'흐름이 바뀌는 자리에 서 있어요. 기다리던 일이 예상 밖의 방식으로 풀립니다.',
+      care:'운에만 기대면 중심을 잃어요. 내가 할 수 있는 몫은 챙기세요.',
+      adv:'바뀌는 흐름을 거스르지 말고, 오늘 온 변화 하나를 반갑게 맞아 보세요.' },
+    { n:'XI', en:'JUSTICE', kr:'정의', kw:'균형 · 판단 · 책임',
+      art: svg('<path d="M50 18v64"/><path d="M50 30h30M50 30H20"/><path d="M30 26l-12 20h24z"/><path d="M70 26l-12 20h24z"/><path d="M40 82h20"/><circle cx="50" cy="16" r="4"/>'),
+      now:'차분히 따져 보면 답이 보이는 날이에요. 공정한 판단이 힘이 됩니다.',
+      care:'감정으로 판단하면 나중에 후회할 수 있어요. 사실과 마음을 나눠 보세요.',
+      adv:'미뤄 둔 결정 하나를 오늘 정하되, 이유를 글로 적어 보세요.' },
+    { n:'XII', en:'THE HANGED MAN', kr:'매달린 사람', kw:'멈춤 · 관점 · 기다림',
+      art: svg('<path d="M22 20h56"/><path d="M34 20v10M66 20v10"/><path d="M34 30l16 10 16-10"/><path d="M50 40v20"/><circle cx="50" cy="68" r="7"/><path d="M26 88h48"/><path d="M42 62l-6 10M58 62l6 10"/>'),
+      now:'잠시 멈추면 다른 각도가 보이는 날이에요. 서두르지 않아도 괜찮아요.',
+      care:'희생만 하다 보면 나를 잃어요. 참는 것과 포기하는 것은 달라요.',
+      adv:'지금 안 되는 일은 붙들지 말고, 하루만 내려놓아 보세요.' },
+    { n:'XIII', en:'DEATH', kr:'죽음 · 다시 피어남', kw:'마무리 · 변화 · 새 시작',
+      art: svg('<path d="M50 88V44"/><path d="M50 44c-10 0-16-8-16-16 0-6 4-10 8-10 4 0 8 4 8 10 0-6 4-10 8-10 4 0 8 4 8 10 0 8-6 16-16 16z"/><path d="M50 60c-8 0-11-6-8-9 4-3 8 2 8 9z"/><path d="M50 60c8 0 11-6 8-9-4-3-8 2-8 9z"/><circle cx="50" cy="94" r="1.6"/><circle cx="38" cy="80" r="1.4"/>'),
+      now:'끝나야 할 것이 조용히 끝나고, 새것이 들어올 자리가 생기는 날이에요.',
+      care:'붙잡으면 더 길게 아파요. 놓아야 할 것을 놓아 주세요.',
+      adv:'서랍 하나, 습관 하나를 오늘 정리해 자리를 비워 보세요.' },
+    { n:'XIV', en:'TEMPERANCE', kr:'절제', kw:'조율 · 균형 · 치유',
+      art: svg('<path d="M22 34h20l-4 16H26z"/><path d="M70 34h20l-4 16H74z"/><path d="M44 44c8 10 12 14 20 16"/><path d="M30 20h8M74 20h8M50 70v14M42 84h16"/><path d="M50 62l4 4-4 4-4-4z"/>'),
+      now:'섞고 조율하면 딱 좋은 지점이 보이는 날이에요. 마음이 잔잔해집니다.',
+      care:'한쪽으로 치우치면 몸도 마음도 흔들려요. 속도와 양을 조절하세요.',
+      adv:'오늘은 무리하지 말고, 물 한 잔과 짧은 산책으로 나를 조율해 주세요.' },
+    { n:'XV', en:'THE DEVIL', kr:'악마', kw:'집착 · 유혹 · 그림자',
+      art: svg('<circle cx="50" cy="50" r="27"/><path d="M50 27l8 24 24 2-19 15 7 24-20-14-20 14 7-24-19-15 24-2z" stroke-width="1.1"/><path d="M40 22l-6-10M60 22l6-10"/>'),
+      now:'끊고 싶던 습관이 자꾸 손을 잡아당기는 날이에요. 알아차리는 것만으로 절반은 온 거예요.',
+      care:'오늘의 작은 유혹이 내일의 나를 힘들게 해요. 한 번만 참아 보세요.',
+      adv:'나를 옥죄는 것 하나를 종이에 적어 보세요. 적으면 힘이 줄어듭니다.' },
+    { n:'XVI', en:'THE TOWER', kr:'탑', kw:'붕괴 · 깨달음 · 정화',
+      art: svg('<path d="M38 86V34h24v52"/><path d="M33 34l3-9h28l3 9"/><path d="M20 86h60"/><path d="M43 58h5M52 58h5M43 70h5M52 70h5"/><path d="M62 8l-9 14h8l-7 14"/><path d="M26 44l-3 5M77 48l3 4"/>'),
+      now:'흔들리는 것이 있어도 무너지는 것은 나가 아니에요. 오래된 벽이 내려앉는 날.',
+      care:'갑작스러운 소식에 감정이 앞서기 쉬워요. 한 박자 쉬고 반응하세요.',
+      adv:'예상 밖의 일이 생기면 “이건 정리되는 중”이라고 스스로에게 말해 주세요.' },
+    { n:'XVII', en:'THE STAR', kr:'별', kw:'희망 · 치유 · 영감',
+      art: svg('<path d="M50 18l5 20 20 5-20 5-5 20-5-20-20-5 20-5z"/><path d="M76 74l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" stroke-width="1.1"/><path d="M22 32l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke-width="1.1"/>'),
+      now:'어두운 시간이 지나고 작은 빛이 다시 보이는 날이에요. 마음이 조금씩 가벼워집니다.',
+      care:'기대가 커지면 실망도 커져요. 오늘은 작은 것에 만족해 보세요.',
+      adv:'오늘 떠오른 소원 하나를 적어 두세요. 그 문장이 방향이 되어 줍니다.' },
+    { n:'XVIII', en:'THE MOON', kr:'달', kw:'불안 · 상상 · 직관',
+      art: svg('<path d="M62 22a26 26 0 1 0 0 52 30 30 0 1 1 0-52z"/><path d="M18 88l4-8 4 8z"/><path d="M78 84l4-6 4 6z"/><path d="M34 34l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" stroke-width="1"/>'),
+      now:'보이지 않는 것이 마음을 흔드는 날이에요. 흐릿해도 괜찮으니 천천히 가세요.',
+      care:'확인하지 않은 걱정이 커지기 쉬워요. 사실인지 한 번만 물어보세요.',
+      adv:'잠들기 전 오늘의 감정을 한 줄 적어 보세요. 안개가 조금 걷힙니다.' },
+    { n:'XIX', en:'THE SUN', kr:'태양', kw:'기쁨 · 성취 · 활력',
+      art: svg('<circle cx="50" cy="50" r="17"/><circle cx="50" cy="50" r="5" stroke-width="1"/>' +
+        '<path d="M50 16v10M50 74v10M16 50h10M74 50h10M26 26l7 7M67 67l7 7M74 26l-7 7M33 67l-7 7"/>'),
+      now:'햇살이 등을 밀어 주는 날이에요. 웃는 얼굴이 그대로 복이 됩니다.',
+      care:'기분이 좋을수록 말이 앞서요. 자랑은 조금만 아껴 두세요.',
+      adv:'오늘 만나는 사람에게 먼저 인사하고, 웃음 한 번을 나눠 보세요.' },
+    { n:'XX', en:'JUDGEMENT', kr:'심판', kw:'부름 · 회복 · 결단',
+      art: svg('<path d="M22 40h20l16 12-5 10-16-12H22z"/><path d="M58 52l12 4-3 12-9-6"/><path d="M70 34c5 3 8 8 8 14"/><path d="M30 74v12M46 70v16M62 74v12"/>'),
+      now:'미뤄 둔 일이 다시 불려 나오는 날이에요. 이번엔 대답해도 좋아요.',
+      care:'지난 일을 자꾸 되새기면 발이 묶여요. 되돌리기보다 마무리하세요.',
+      adv:'오래 미뤄 둔 연락 하나를 오늘 건네 보세요. 회복은 그렇게 시작됩니다.' },
+    { n:'XXI', en:'THE WORLD', kr:'세계', kw:'완성 · 여행 · 자유',
+      art: svg('<ellipse cx="50" cy="50" rx="24" ry="32"/><ellipse cx="50" cy="50" rx="24" ry="32" transform="rotate(42 50 50)"/><path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="50" cy="12" r="1.6"/><circle cx="50" cy="88" r="1.6"/><circle cx="18" cy="50" r="1.6"/><circle cx="82" cy="50" r="1.6"/>')
+    }
+  ].map(function(c, i){
+    // 세 번째 카드까지 조언 문구 기본값 보정
+    if(c.adv === undefined) c.adv = c.now;
+    c.idx = i;
+    return c;
+  });
+
+  var BACK_ART = '<svg viewBox="0 0 60 97" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M22.5 24a9 9 0 1 0 11.5 11.5 11 11 0 1 1-11.5-11.5z"/>'
+    + '<path d="M30 46l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z"/>'
+    + '<path d="M30 67v13"/>'
+    + '<path d="M22 86h16M25.5 91h9"/>'
+    + '<circle cx="14" cy="30" r="1"/><circle cx="46" cy="32" r="1"/>'
+    + '<circle cx="15" cy="62" r="1"/><circle cx="45" cy="59" r="1"/>'
+    + '<path d="M44 18l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" stroke-width=".7"/>'
+    + '<path d="M15 44l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" stroke-width=".7"/>'
+    + '</svg>';
+
+  /* ============ 4. 상태 ============ */
+  var state = {
+    cal: 'solar',
+    birthSolar: null,   // {y,m,d}
+    birthJdn: 0,
+    today: null,
+    drawn: false,
+    cards: [],
+    salt: 0,
+    reading: null
+  };
+  var TODAY = new Date();
+  var WEEK_KR = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+  var MIN_YEAR = 1900;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function fillSelect(el, from, to, val, twoDigit){
+    var html = '';
+    for(var i = from; i <= to; i++){
+      var label = twoDigit ? pad(i) : String(i);
+      html += '<option value="' + i + '"' + (i === val ? ' selected' : '') + '>' + label + '</option>';
+    }
+    el.innerHTML = html;
+  }
+
+  function daysInMonth(y, m){
+    return new Date(y, m, 0).getDate();
+  }
+
+  function refreshDays(){
+    var y = parseInt(document.getElementById('bYear').value, 10);
+    var m = parseInt(document.getElementById('bMonth').value, 10);
+    var dayEl = document.getElementById('bDay');
+    var cur = parseInt(dayEl.value, 10);
+    var max = (state.cal === 'lunar') ? 30 : daysInMonth(y, m);
+    fillSelect(dayEl, 1, max, (cur && cur <= max) ? cur : 1, true);
+  }
+
+  function initDateSelects(){
+    var thisYear = TODAY.getFullYear();
+    fillSelect(document.getElementById('bYear'), MIN_YEAR, thisYear, 1973, false);
+    fillSelect(document.getElementById('bMonth'), 1, 12, 3, true);
+    refreshDays();
+    fillSelect(document.getElementById('bDay'), 1, daysInMonth(1973, 3), 25, true);
+    document.getElementById('bYear').addEventListener('change', refreshDays);
+    document.getElementById('bMonth').addEventListener('change', refreshDays);
+  }
+
+  /* ============ 5. 헤더(오늘) 렌더 ============ */
+  function renderHeader(){
+    var y = TODAY.getFullYear(), m = TODAY.getMonth() + 1, d = TODAY.getDate();
+    var j = jdn(y, m, d);
+    var g = ganjiOf(j);
+    var yearGanjiIdx = ((y - 4) % 60 + 60) % 60;
+    document.getElementById('heroDate').textContent = y + '. ' + pad(m) + '. ' + pad(d);
+    document.getElementById('heroDow').textContent = DOW[TODAY.getDay()];
+    document.getElementById('heroYear').textContent =
+      STEM_H[yearGanjiIdx % 10] + BRANCH_H[yearGanjiIdx % 12] + '年';
+    document.getElementById('heroIljin').textContent = g.hanja + '日';
+    return {y:y, m:m, d:d, jdn:j, ganji:g};
+  }
+
+  /* ============ 6. 뽑기 결과 계산 ============ */
+  function hash32(n){
+    n = n | 0;
+    n = (n ^ 61) ^ (n >>> 16);
+    n = n + (n << 3);
+    n = n ^ (n >>> 4);
+    n = Math.imul(n, 0x27d4eb2d);
+    n = n ^ (n >>> 15);
+    return n >>> 0;
+  }
+  function mulberry32(a){
+    return function(){
+      a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function readBirth(){
+    var y = parseInt(document.getElementById('bYear').value, 10);
+    var m = parseInt(document.getElementById('bMonth').value, 10);
+    var d = parseInt(document.getElementById('bDay').value, 10);
+    if(!y || !m || !d){ toast('생년월일을 다시 확인해 주세요'); return null; }
+    var hintEl = document.getElementById('hint');
+
+    if(state.cal === 'lunar'){
+      var leap = document.getElementById('leap').checked;
+      var conv = lunarToSolar(y, m, d, leap);
+      if(!conv){
+        toast('음력 날짜를 양력으로 바꾸지 못했어요');
+        hintEl.innerHTML = '음력 ' + y + '.' + pad(m) + '.' + pad(d) + (leap ? ' (윤달)' : '') +
+          ' — 그런 날짜를 찾지 못했어요. 윤달 여부나 날짜를 확인해 주세요.';
+        return null;
+      }
+      hintEl.innerHTML = '음력 ' + y + '.' + pad(m) + '.' + pad(d) + (leap ? ' 윤달' : '') +
+        ' → 양력 <b>' + conv.y + '.' + pad(conv.m) + '.' + pad(conv.d) + '</b> 로 계산합니다.';
+      conv.lunar = {y:y, m:m, d:d, leap:leap};
+      return conv;
+    }
+
+    var dt = new Date(y, m - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() + 1 !== m || dt.getDate() !== d){
+      toast('그런 날짜는 없어요. 다시 확인해 주세요');
+      return null;
+    }
+    return {y:y, m:m, d:d};
+  }
+
+  function draw(){
+    var b = readBirth();
+    if(!b) return;
+
+    var bj = jdn(b.y, b.m, b.d);
+    var bg = ganjiOf(bj);
+    var tj = TODAY.getFullYear() + '.' + pad(TODAY.getMonth() + 1) + '.' + pad(TODAY.getDate());
+    var today = renderHeader();
+    var tg = today.ganji;
+
+    var sip = sipsung(bg.s, tg.s);
+    var c = COLOR[sip];
+
+    // 행운 숫자: 생일과 오늘 일진으로 결정 (같은 날 같은 수)
+    var seed = hash32(bj * 31 + today.jdn * 17 + 7);
+    var n1 = (seed % 9) + 1;
+    var n2 = (Math.floor(seed / 9) % 9) + 1;
+    if(n2 === n1) n2 = (n1 % 9) + 1;
+
+    var lk = lunarOf(Date.UTC(b.y, b.m - 1, b.d));
+
+    document.getElementById('resultDate').textContent =
+      today.y + '. ' + pad(today.m) + '. ' + pad(today.d) + ' ' + WEEK_KR[TODAY.getDay()];
+
+    document.getElementById('footNote').textContent =
+      (b.lunar ? '음력 ' + b.lunar.y + '.' + pad(b.lunar.m) + '.' + pad(b.lunar.d) +
+        (b.lunar.leap ? ' 윤달' : '') + ' → 양력 ' : '') +
+      b.y + '. ' + pad(b.m) + '. ' + pad(b.d) + ' 출생' +
+      (lk && !b.lunar ? ' (음력 ' + lk.m + '.' + lk.d + ')' : '') +
+      ' · 일진은 양력 날짜의 60갑자로 계산합니다.';
+
+    document.getElementById('myHanja').textContent = STEM_H[bg.s];
+    document.getElementById('myName').innerHTML =
+      STEM_READ[bg.s] + ' <em>' + STEM_H[bg.s] + ELEM_H[bg.stemElem] +
+      ' · ' + (bg.yangStem ? '양' : '음') + '의 ' + ELEM_READ[bg.stemElem] + '</em>';
+
+    document.getElementById('todayHanja').textContent = tg.hanja;
+    document.getElementById('todayName').innerHTML =
+      tg.kor + ' <em>' + tg.hanja + ' · ' + ELEM_H[tg.stemElem] + ELEM_H[tg.branchElem] + '</em>';
+
+    document.getElementById('sipName').textContent = sip + '(' + SIP[sip].h + ')';
+    document.getElementById('sipDesc').textContent = SIP[sip].desc;
+    document.getElementById('energyLine').textContent =
+      '오늘의 기운 · ' + tg.stemElem + '(' + ELEM_H[tg.stemElem] + ') 위에 ' +
+      tg.branchElem + '(' + ELEM_H[tg.branchElem] + ') — ' +
+      (GEN[tg.stemElem] === tg.branchElem ? '불꽃이 위로 오르는 하루' :
+       CTRL[tg.stemElem] === tg.branchElem ? '서로를 다스리며 단단해지는 하루' :
+       GEN[tg.branchElem] === tg.stemElem ? '받쳐 주는 기운 위에 서는 하루' :
+       '같은 결이 겹쳐 힘이 모이는 하루');
+
+    var sw = document.getElementById('luckSwatch');
+    sw.style.setProperty('--c', c.c);
+    document.getElementById('luckColorName').textContent = c.n;
+    document.getElementById('luckColorEn').textContent = c.en;
+    document.getElementById('num1').textContent = n1;
+    document.getElementById('num2').textContent = n2;
+    document.getElementById('adviceText').textContent = SIP[sip].advice;
+
+    state.birthSolar = b;
+    state.birthJdn = bj;
+    state.reading = {
+      birth: b, birthGanji: bg, todayGanji: tg, sip: sip,
+      color: c, n1: n1, n2: n2, advice: SIP[sip].advice,
+      todayLabel: today.y + '. ' + pad(today.m) + '. ' + pad(today.d) + ' ' + DOW[TODAY.getDay()]
+    };
+
+    var result = document.getElementById('result');
+    result.hidden = false;
+    result.classList.remove('fade-up');
+    void result.offsetWidth;
+    result.classList.add('fade-up');
+    // 타로 결과가 이미 있으면 요약을 다시 만든다
+    if(state.drawn) renderReadings();
+  }
+
+  /* ============ 7. 타로 ============ */
+  function buildCards(){
+    for(var i = 0; i < 3; i++){
+      var el = document.getElementById('card' + i);
+      el.innerHTML =
+        '<div class="card-inner">' +
+          '<div class="face face-back"><span class="frame"></span>' + BACK_ART + '</div>' +
+          '<div class="face face-front">' +
+            '<span class="f-num" data-f="num"></span>' +
+            '<span class="f-art" data-f="art"></span>' +
+            '<span><span class="f-name" data-f="name"></span>' +
+            '<span class="f-en" data-f="en"></span></span>' +
+          '</div>' +
+        '</div>';
+      el.classList.remove('is-flipped');
+      el.addEventListener('click', onCardTap);
+      el.addEventListener('keydown', function(ev){
+        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); onCardTap(); }
+      });
+    }
+  }
+  function onCardTap(){ deal(); }
+
+  function pickCards(){
+    var base = state.birthJdn
+      ? (hash32(state.birthJdn * 7919 + jdn(TODAY.getFullYear(), TODAY.getMonth() + 1, TODAY.getDate()) * 104736) + state.salt * 2654435761)
+      : (Date.now() ^ 0x9e3779b9);
+    var rnd = mulberry32(base >>> 0);
+    var pool = [];
+    for(var i = 0; i < TAROT.length; i++) pool.push(i);
+    var out = [];
+    for(var k = 0; k < 3; k++){
+      var pick = Math.floor(rnd() * pool.length);
+      out.push(pool.splice(pick, 1)[0]);
+    }
+    return out;
+  }
+
+  function deal(){
+    if(!state.birthJdn){
+      // 생년월일 없이도 카드는 뽑을 수 있게 (날짜 기준)
+      state.birthJdn = jdn(TODAY.getFullYear(), TODAY.getMonth() + 1, TODAY.getDate());
+    }
+    var idxs = pickCards();
+    state.cards = idxs;
+
+    var els = [0,1,2].map(function(i){ return document.getElementById('card' + i); });
+    // 초기화
+    els.forEach(function(el){ el.classList.remove('is-flipped'); });
+
+    // 앞면 내용 채우기
+    idxs.forEach(function(ci, i){
+      var card = TAROT[ci];
+      var el = els[i];
+      el.querySelector('[data-f="num"]').textContent = card.n + '.';
+      el.querySelector('[data-f="art"]').innerHTML = card.art;
+      el.querySelector('[data-f="name"]').textContent = card.kr;
+      el.querySelector('[data-f="en"]').textContent = card.en;
+      el.setAttribute('aria-label', card.kr + ' 카드');
+    });
+
+    // 스태거 플립
+    setTimeout(function(){
+      els.forEach(function(el, i){
+        var inner = el.querySelector('.card-inner');
+        inner.style.transitionDelay = (i * 220) + 'ms';
+        el.classList.add('is-flipped');
+      });
+      state.drawn = true;
+      document.getElementById('readings').hidden = false;
+      renderReadings();
+      document.getElementById('drawBtn').textContent = '다시 뽑기';
+      setTimeout(function(){
+        els.forEach(function(el){
+          el.querySelector('.card-inner').style.transitionDelay = '0ms';
+        });
+      }, 1200);
+    }, 30);
+  }
+
+  var POS = ['현재 흐름', '주의할 점', '오늘의 조언'];
+  function renderReadings(){
+    if(!state.cards.length) return;
+    state.cards.forEach(function(ci, i){
+      var c = TAROT[ci];
+      var text = i === 0 ? c.now : (i === 1 ? c.care : c.adv);
+      document.getElementById('reading' + i).innerHTML =
+        '<div class="reading-head"><span class="pos">' + POS[i] + '</span>' +
+        '<span class="cname">' + c.n + '. ' + c.en + '</span></div>' +
+        '<p class="kw">' + c.kr + ' · ' + c.kw + '</p>' +
+        '<p class="rtxt">' + text + '</p>';
+    });
+  }
+
+  /* ============ 8. 요약 복사 ============ */
+  function summaryText(){
+    var r = state.reading;
+    if(!r) return null;
+    var L = [];
+    L.push('【' + r.todayLabel + ' 오늘의 사주 · 타로】');
+    L.push('');
+    L.push('· 내 일간 : ' + STEM[r.birthGanji.s] + ELEM_READ[r.birthGanji.stemElem] +
+      ' ' + STEM_H[r.birthGanji.s] + ELEM_H[r.birthGanji.stemElem]);
+    L.push('· 오늘 일진 : ' + r.todayGanji.kor + ' ' + r.todayGanji.hanja +
+      ' — ' + r.sip + '(' + SIP[r.sip].h + ')의 날');
+    L.push('· 행운 컬러 : ' + r.color.n);
+    L.push('· 행운 숫자 : ' + r.n1 + ', ' + r.n2);
+    L.push('· 한 줄 조언 : ' + r.advice);
+    if(state.drawn && state.cards.length === 3){
+      L.push('');
+      L.push('· 오늘의 타로');
+      state.cards.forEach(function(ci, i){
+        var c = TAROT[ci];
+        var t = i === 0 ? c.now : (i === 1 ? c.care : c.adv);
+        L.push('  ' + (i + 1) + ') ' + POS[i] + ' — ' + c.n + '. ' + c.en + ' (' + c.kr + ')');
+        L.push('     ' + c.kw);
+        L.push('     ' + t);
+      });
+    }
+    L.push('');
+    L.push('— 딸기네일 · 사주타로 마스터 금윤경');
+    return L.join('\n');
+  }
+
+  function copySummary(){
+    var t = summaryText();
+    if(!t){ toast('먼저 오늘의 운세를 봐 주세요'); return; }
+    function done(){ toast('다이어리에 붙여 넣을 수 있게 복사했어요'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      if(ok) done(); else toast('복사가 막혀 있어요. 길게 눌러 선택해 주세요');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ============ 9. UI 잡일 ============ */
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 2400);
+  }
+
+  function setCal(mode){
+    state.cal = mode;
+    var s = document.getElementById('calSolar'), l = document.getElementById('calLunar');
+    s.classList.toggle('is-on', mode === 'solar');
+    l.classList.toggle('is-on', mode === 'lunar');
+    s.setAttribute('aria-pressed', mode === 'solar');
+    l.setAttribute('aria-pressed', mode === 'lunar');
+    document.getElementById('leapWrap').hidden = (mode !== 'lunar');
+    document.getElementById('hint').innerHTML = (mode === 'lunar')
+      ? '음력 생일은 양력으로 바꾸어 계산합니다. 윤달이면 윤달을 체크해 주세요.'
+      : '오늘의 일진과 내 일간을 견주어 오늘의 기운을 읽어 드립니다.';
+    refreshDays();
+  }
+
+  function init(){
+    renderHeader();
+    initDateSelects();
+    buildCards();
+
+    document.getElementById('readBtn').addEventListener('click', draw);
+    document.getElementById('drawBtn').addEventListener('click', function(){
+      if(state.drawn){ state.salt += 1; }
+      deal();
+    });
+    document.getElementById('copyBtn').addEventListener('click', copySummary);
+    document.getElementById('calSolar').addEventListener('click', function(){ setCal('solar'); });
+    document.getElementById('calLunar').addEventListener('click', function(){ setCal('lunar'); });
+    document.getElementById('leap').addEventListener('change', refreshDays);
+    document.getElementById('contactBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      toast('상담 링크는 시안용 자리입니다');
+    });
+
+    if(!LUNAR_FMT){
+      document.getElementById('calLunar').disabled = true;
+      document.getElementById('calLunar').style.opacity = '.45';
+    }
+    window.__appReady = true;
+  }
+
+  // 테스트/검증용 노출
+  window.FortuneApp = {
+    jdn: jdn, ganjiOf: ganjiOf, ganjiIndex: ganjiIndex, sipsung: sipsung,
+    lunarToSolar: lunarToSolar, lunarOf: lunarOf, draw: draw, deal: deal,
+    state: state, TAROT: TAROT, summaryText: summaryText
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
