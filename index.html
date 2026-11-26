@@ -785,10 +785,10 @@ p{margin:0}
 
   function initDateSelects(){
     var thisYear = TODAY.getFullYear();
-    fillSelect(document.getElementById('bYear'), MIN_YEAR, thisYear, 1972, false);
-    fillSelect(document.getElementById('bMonth'), 1, 12, 3, true);
+    fillSelect(document.getElementById('bYear'), MIN_YEAR, thisYear, 1990, false);
+    fillSelect(document.getElementById('bMonth'), 1, 12, 1, true);
     refreshDays();
-    fillSelect(document.getElementById('bDay'), 1, daysInMonth(1972, 3), 25, true);
+    fillSelect(document.getElementById('bDay'), 1, daysInMonth(1990, 1), 1, true);
     document.getElementById('bYear').addEventListener('change', refreshDays);
     document.getElementById('bMonth').addEventListener('change', refreshDays);
   }
