@@ -472,8 +472,8 @@ p{margin:0}
       <span class="latin">1 : 1 Reading</span>
       <h3>더 깊은 1:1 사주·타로 리딩이<br>필요할 때</h3>
       <p class="brand">딸기네일 · 사주타로 마스터 금윤경</p>
-      <a class="btn btn-outline" href="#" id="contactBtn">상담 문의하기</a>
-      <p class="tiny">제주 · 상담 링크는 시안용 자리입니다</p>
+      <a class="btn btn-outline" href="https://pf.kakao.com/_mlpSn/chat" id="contactBtn" target="_blank" rel="noopener noreferrer">상담 문의하기</a>
+      <p class="tiny">제주 · 카카오톡 1:1 채팅으로 상담 문의</p>
     </footer>
   </div>
 </div>
@@ -1117,10 +1117,6 @@ p{margin:0}
     document.getElementById('calSolar').addEventListener('click', function(){ setCal('solar'); });
     document.getElementById('calLunar').addEventListener('click', function(){ setCal('lunar'); });
     document.getElementById('leap').addEventListener('change', refreshDays);
-    document.getElementById('contactBtn').addEventListener('click', function(e){
-      e.preventDefault();
-      toast('상담 링크는 시안용 자리입니다');
-    });
 
     if(!LUNAR_FMT){
       document.getElementById('calLunar').disabled = true;
